@@ -100,7 +100,7 @@ function calculateNumber(buttonPushes: string[]): number {
     // if oct change number to oct representation
     if (button === "[oct]") {
       // console.log("button converts number to base 8!")
-      const newNum = (oct(num, [])).toString();
+      const newNum = (oct(num)).toString();
       if (newNum.length <= 4) {
         num = Number(newNum);
       } 
@@ -134,20 +134,15 @@ function calculateNumber(buttonPushes: string[]): number {
 }
 
 
-function oct(num: number, nums: number[]): number {
+function oct(num: number): number {
+  const nums: number[] = [];
 
-  if (num > 0) {
+  while (num > 0){
     nums.push(num % 8);
-    oct(Math.floor(num/8), nums)
+    num = Math.floor(num / 8);
   }
-  // console.log(`inside oct: ${nums}`);
-  let octNum = '';
 
-  let reversedNums = [];
-  for (let i = 0; i < nums.length; i++){
-    reversedNums.push(nums[nums.length - 1 - i]);
-  }
-  return Number(reversedNums.reduce((newX, x) => newX + x.toString(), octNum));
+  return Number(nums.reverse().join(""));
 }
 
 export function searchButtonPushes(buttons: string[]): number[] {
@@ -209,7 +204,7 @@ function pushButtons(possibleNums: number[], buttons: string[], count: number) {
       // if oct change number to oct representation
       if (button === "[oct]") {
         // console.log("button converts number to base 8!")
-        const newNum = (oct(num, [])).toString();
+        const newNum = (oct(num)).toString();
         if (newNum.length <= 4 && !possibleNums.includes(Number(newNum))) {
           possibleNums.push(Number(newNum));
         }
