@@ -1,7 +1,17 @@
-import { getInput } from "./utils.ts";
+import { getInput, createMap, removePerimeter } from "./utils.ts";
+
+const input = getInput('input');
 
 function part1() {
-  // todo
+  let map = createMap(input);
+  console.log(map);
+
+  while (map.size > 1) {
+    map = removePerimeter(map);
+    // console.log(map);
+  }
+
+  console.log(map);
 }
 
 
@@ -9,5 +19,5 @@ function part2(){
   // todo
 }
 
-console.log(`Part 1: ${part1()}`);
-console.log(`Part 2: ${part2()}`);
+part1();
+// console.log(`Part 2: ${part2()}`);
